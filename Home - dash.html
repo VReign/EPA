@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+
+<!-- Meta-Information -->
+<title>eSpecia - Sharjah EPA</title>
+<meta charset="utf-8">
+
+<meta name="author" content="eSpecia">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Vendor: Bootstrap Stylesheets http://getbootstrap.com -->
+<link rel="stylesheet" href="assets/css-4/bootstrap.min.css">
+
+<!-- Our Website CSS Styles -->
+<link rel="stylesheet" href="assets/css-4/icons.css">
+<link rel="stylesheet" href="assets/css-4/main.css">
+<link rel="stylesheet" href="assets/css-4/responsive.css">
+<link rel="stylesheet" href="assets/css-4/dark.css">
+    <link rel="stylesheet" href="assets/css-4/animate.css">
+    <link rel="stylesheet" href="assets/css-4/leaflet.css">
+        <link rel="stylesheet" href="assets/css-4/lightgallery.min.css">
+<style>
+    #map {
+        position: absolute;
+    width: 100%;
+    height: 100vh;
+    transition: all .5s cubic-bezier(.685, .0473, .346, 1);
+    top: 0;
+    bottom: 0;
+}
+    select#marital {
+    height: 42px;
+}
+    .lg-outer .lg-thumb-outer{display: none !important;}
+  .lightgallery a {border: 3px solid #fff;
+    border-radius: 3px;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    float: left;
+        
+    }
+    .atr_warning{
+border-radius: 10px;
+    padding: 0;
+    -webkit-transform: scale(0.95);
+    transform: scale(0.95);
+    -webkit-box-shadow: 0 2px 5px 0 rgb(0 0 0 / 16%), 0 2px 10px 0 rgb(0 0 0 / 12%);
+    box-shadow: 0 2px 5px 0 rgb(0 0 0 / 16%), 0 2px 10px 0 rgb(0 0 0 / 12%);
+    -webkit-transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    width: 400px;
+    bottom: 15px;
+    position: fixed;
+    right: 0px;
+    background: white;
+
+}
+    .atr_warning .widget-titles{background: #191e3a;
+    /* border: 1px solid #1a2332; */
+    box-shadow: 0 1px 10px 0px #000000;}
+    .lightgallery2 a {
+    
+    border-radius: 3px;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    float: left;
+    margin-left: 35px;
+}
+</style>
+<style>
+    @keyframes spin { 
+  100% { 
+    transform: rotateZ(360deg);
+  }
+}
+
+</style>
+<style>
+   .vd-play_mdl{position: fixed;
+    right: 10px;
+    bottom: 20px;
+    z-index: 999999;
+    padding: 1px 4px;}
+    
+  .vd-play_mdl  span.fr-cls{position: absolute;
+    right: 0px;}
+  .vd-play_mdl video{border-radius: 20px;
+    box-shadow: 0 1px 0px 5px #161829;}
+</style>
+</head>
+<body>
+    <div class="sp-container" style="display: none;">
+	<div class="sp-content">
+		<div class="sp-globe"></div>
+		<h2 class="frame-1">Welcome</h2>
+		<h2 class="frame-2">To eSpecia</h2>
+		<h2 class="frame-3">5000 Species Records</h2>
+		<h2 class="frame-4">Explore</h2>
+		<h2 class="frame-5">
+			<span>sample,</span>
+			<span>text,</span>
+			<span>change.</span>
+		</h2>
+		
+	</div>
+</div>
+<div class="se-pre-con"></div>
+<!-- Our Website Content Goes Here -->
+<header class="simple-normal unfix">
+    <div class="top-bar">
+        <div class="logo"> <a href="index.html" title=""><h2>eSpecia</h2></a> </div>
+		<div class="menu-options"><span class="menu-action"><i></i></span></div>
+        <div class="search-dashboard">
+            <div class="responsive-search"> <i class="fa fa-search"></i> </div>
+            <form>
+                <input type="text" placeholder="Search here" />
+                <button type="submit"><i class="fa fa-search"></i></button>
+            </form>
+            <div class="" style="position: absolute;width: 240px;top: 59px;background: #0e122b;z-index: 2;">
+                        <div class="notification drop-list active"> <span>suggested species</span>
+                        <ul>
+                            
+                            <li> <a href="#" title=""><span><img src="assets/img/1.jpg" alt="" style="
+    width: 50px;
+"></span><h5>Coral</h5>
+                                
+                                </a> </li>
+                            
+                        </ul>
+                        <a href="#" title="">see more</a> </div>
+                    </div>
+        </div>
+        <!-- Search Dashboard -->
+        <div class="top-bar-quick-sec">
+            <ul class="quick-notify-section custom-dropdowns">
+                <li class="language dropdown"> <span data-toggle="modal" data-target="#myModal"><i class="fa fa-globe"></i></span>
+                </li>
+                <li class="message-list dropdown"> <span><i class="fa fa-bar-chart-o"></i></span>
+                </li>
+                <li class="notification-list dropdown"> <span><i class="fa fa-code-fork"></i></span>
+                </li>
+                <li class="activity-list dropdown"> <span><i class="fa fa-history"></i></span>
+                </li>
+            </ul>
+            <span id="toolFullScreen" class="full-screen-btn"><i class="fa fa-arrows-alt"></i></span> <span class="open-panel"><i class="fa fa-cog fa-spin"></i></span>
+            <div class="name-area"> <a href="#" title=""><strong>admin</strong> <img src="assets/img/user.png" alt="" /></a>
+                <ul>
+                   
+                    <li><a href="#" title=""><i class="ti-power-off"></i> logout</a></li>
+                </ul>
+                <a href="#" title=""><i class="fa fa-sign-in" aria-hidden="true"></i></a>
+                 <a href="#" title=""><i class="fa fa-home" aria-hidden="true"></i></a>
+            </div>
+                     
+        </div>
+
+        <div class="search-dashboard">
+            <div class="responsive-search"> <i class="fa fa-search"></i> </div>
+            <form>
+                <select class="form-control custom-select required" id="marital" name="marital">
+                                                        <option value="0">--Select year</option>
+                                                        <option value="1">one</option>
+                                                        <option value="2">two</option>
+                                                     
+                                                    </select>
+            </form>
+        </div>
+    </div>
+    <!-- Top Bar -->
+    <div class="horizontal-menu stuck">
+        <div class="container">
+            <ul class="page-navigation" style="    text-align: center; margin-top: 10px;">
+                <li> <a class="a-grid" href="#" title=""><img class="sp-item-img"src="assets/img/coral.png" alt=""></a><span class="a-gridspan">Corals</span>
+                </li>
+                <li class="b-bounce"><a class="a-grid blob" href="#" title=""><img class="sp-item-img"src="assets/img/seagull.png" alt=""></a><span class="a-gridspan">Sea Birds</span></li>
+                <li><a class="a-grid" href="#" title=""><img class="sp-item-img"src="assets/img/lizard.png" alt=""></a><span class="a-gridspan">Species</span></li>
+                <li><a class="a-grid" href="#" title=""><img class="sp-item-img"src="assets/img/turtle.png" alt=""></a><span class="a-gridspan">Turtles</span></li>
+            </ul>
+
+        </div>
+    </div><!-- horizontal menu -->
+	<div class="contact-sec animated slideInUp" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="widget-title">
+                                        <h3>Admin Panel Login</h3>
+                                        <span>Fill your detail to get in</span> 
+                                         </div>
+                                    <span style="
+    font-size: 14px;
+    color: #f80c0c;
+"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i>Invalid user</span>
+                                    <!-- Widget title -->
+                                    <div class="account-form">
+                                        <form>
+                                            <div class="row">
+                                                <div class="feild col-md-12">
+                                                    <input type="text" placeholder="Username">
+                                                </div>
+                                                <div class="feild col-md-12">
+                                                    <input type="password" placeholder="Password">
+                                                </div>
+                                                <div class="feild col-md-12">
+                                                    <input type="submit" value="Login Now">
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+	
+</header>
+<div class="slide-panel" id="panel-scroll">
+    <ul role="tablist" class="nav nav-tabs panel-tab-btn">
+        <li class="nav-item"> <a class="active" data-toggle="tab" role="tab" data-target="#panel-tab1"> <i class="fa fa-globe"></i><span>details</span> </a> </li>
+     <li class="nav-item"> <a  data-toggle="tab" role="tab" data-target="#panel-tab2"> <i class="fa fa-globe"></i><span>gallery</span> </a> </li>   
+    </ul>
+    <div class="tab-content panel-tab">
+        <div id="panel-tab1" class="tab-pane active fade show">
+            <div class="widget no-padding blank">
+                        <div class="panel panel-default work-progress-table"> 
+                            <!-- Default panel contents -->
+                            <div class="panel-heading">Example<i>Species List</i> </div>
+                    
+                        </div>
+                    </div>
+
+            <div class="widget blank no-padding">
+                        <div class="bootstrap-tabs classic">
+                            <ul class="nav nav-tabs" style="margin-left: 12px;">
+                                <li class="nav-item"><a class="active" data-toggle="tab" data-target="#bootstrap1">Example</a></li>
+                                <li class="nav-item"><a data-toggle="tab" data-target="#bootstrap2" class="">example</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="bootstrap1" class="tab-pane fade active show">
+                                   <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>sample</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><img class="sp-item-img"src="assets/img/1.jpg" alt=""></td>
+                                        <td>one</td>
+                                       <td>text1</td>
+                                        <td>text2</td>
+                                    </tr>
+                              
+                                    
+                                    
+                                </tbody>
+                            </table></div>
+                                <div id="bootstrap2" class="tab-pane fade ">
+                                    <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>sample</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><img class="sp-item-img"src="assets/img/1.jpg" alt=""></td>
+                                        <td>one</td>
+                                       <td>text1</td>
+                                        <td>text2</td>
+                                    </tr>
+                              
+                                    
+                                    
+                                </tbody>
+                            </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+        </div>
+        <div id="panel-tab2" class="tab-pane fade">
+                <div class="widget no-padding blank">
+                        <div class="panel panel-default work-progress-table"> 
+                            <!-- Default panel contents -->
+                            <div class="panel-heading">example<i>Species List</i> </div>
+                            
+                            <!-- Table -->
+                            
+                        </div>
+                    </div>
+                <div class="lightgallery">
+  <a href="assets/img/1.jpg">
+    <img height="60px"src="assets/img/1.jpg" />
+  </a>
+  <a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg" />
+  </a>
+
+</div>
+</div>
+
+  </div>
+                 
+   
+        </div>
+    </div>
+</div>
+<!-- Slide Panel -->
+ <div class="map-container" id="map"></div>
+<div class="md-spec-data-item " style="display: none;">
+    <div class="widget">
+                        <div class="face-card">
+                            <figure><img src="assets/img/1.jpg" alt="" class="round-spect_pan"></figure>
+                            <div class="face-meta">
+                                <h6>Species name</h6>
+                                <em>10.250.500</em>
+                                <a href="#" class="btn btn-primary it-btn-dark">more</a>
+                            </div>
+                        </div>
+                    </div>
+</div>
+
+<div id="live-chat" style="display: none;">
+        
+        <div class="chat">
+            <div class="chat-history">
+                <div class="chat-message"> <img src="assets/img/2.jpg" alt="" width="62" height="62" />
+                    <div class="chat-message-content">
+                        <h5>Sea Bird</h5>
+                        <p>Lorem ipsum dolor. Error, explicabo quasi ratione odio dolorum harum.</p>
+                    </div>
+                    
+                    <!-- end chat-message-content --> 
+                </div>
+               <ul class="sp-ul-specias">
+                    <li>
+                    <label>kingdom</label>:<span>animalia</span>
+                    </li>
+                        <li>
+                    <label>kingdom</label>:<span>animalia</span>
+                    </li>
+                        <li>
+                    <label>kingdom</label>:<span>animalia</span>
+                    </li>
+                    </ul>
+           <a href="#" title="" class="mr-view-tgl">More Details &gt;&gt;</a>
+                
+            </div>
+           
+        </div>
+        <!-- end chat --> 
+    </div>
+
+<div class="logo-d-plaz">
+    <div class="widget-titles">
+                            <img height="30" src="assets/img/logo2.png" alt=""><h2 >eSpecia</h2>
+                            <span >Copy right @2020</span>
+    </div></div>
+
+<div class="intro-anim" >
+   <div class="" style="width: 600px;">
+                        <div class="">
+                            <ul id="simple-carousel">
+                          
+                                <li> <div class="face-card" style="display: flex !important;">
+                           
+                            <div class="face-meta1">
+                                <h6>Turtles</h6>
+                                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. </p>
+                            </div>
+                        </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+</div>
+    <div class="base-map-panel animated fadeInUp" style=" display: none;">
+    <span class="fr-cls"><i class="fa fa-close"></i></span>
+        <div class="lightgallery2" style="
+    margin-top: 32px;
+">
+  
+  
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>
+<a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a><a href="assets/img/1.jpg">
+    <img height="60px" src="assets/img/1.jpg">
+<span style="
+    display: block;
+    color: white;
+    font-size: 13px;
+">January(2)</span>
+  </a>                                                 
+    
+        
+</div>
+
+</div>
+<div class="base-map-panel animated fadeInUp" style="display: none;">
+    <span class="fr-cls"><i class="fa fa-close"></i></span>
+<div class="row">
+                <div class="col-md-2">
+                    <div class="widget map-select_or">
+                        <img src="assets/img/1.jpg"></img>
+                    </div>
+                    <!-- Widget --> 
+                </div>
+                <div class="col-md-2">
+                    <div class="widget map-select_or">
+                        <img src="assets/img/1.jpg"></img>
+                    </div>
+                    <!-- Widget --> 
+                </div>
+     <div class="col-md-2">
+                    <div class="widget map-select_or">
+                        <img src="assets/img/1.jpg"></img>
+                    </div>
+                    <!-- Widget --> 
+                </div>
+                <div class="col-md-2">
+                    <div class="widget map-select_or">
+                        <img src="assets/img/1.jpg"></img>
+                    </div>
+                    <!-- Widget --> 
+                </div>
+     <div class="col-md-2">
+                    <div class="widget map-select_or">
+                        <img src="assets/img/1.jpg"></img>
+                    </div>
+                    <!-- Widget --> 
+                </div>
+                <div class="col-md-2">
+                    <div class="widget map-select_or">
+                        <img src="assets/img/1.jpg"></img>
+                    </div>
+                    <!-- Widget --> 
+                </div>
+    
+                
+                
+            </div>
+</div>
+
+ <div class="modal j-zframe fade show" id="myModal" role="dialog" style="display:none;">
+    <div class="modal-dialog modal-lg">
+     <div class="modal-content map-st_torq"> 
+                                            
+                                            <!-- Modal Header -->
+                                            <div class="modal-header">
+                                                <h6 class="modal-title"><i class="fa fa-home"></i>Map Store</h6>
+                                                <button type="button" class="close" data-dismiss="modal">×</button>
+                                            </div>
+                                            
+                                            <!-- Modal body -->
+                                            <div class="modal-body">
+                                            <div class="mapstore item">
+                <div class="map-item">
+                    <a href="#" class="widget-map-st">
+                        <img src="assets/img/1.jpg">
+                    </a>
+                    <!-- Widget --> 
+                </div>
+              
+    
+                
+                
+            </div>
+                                            </div>
+                                            
+                                            <!-- Modal footer -->
+                                            <div class="modal-footer">
+                                                <div class="tag_line"> <span>Download :</span><a href="#">Map</a></div>
+                                                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+    </div>
+  </div>
+    <div class="atr_warning">
+    <div class="widget-titles">
+                            <img height="30" src="assets/img/alert.png" alt=""><p style="
+    display: inline;padding-left: 20px;
+">warning</p>
+                            <span style="
+    display: block;
+">Lorem Ipsum is simply dummy text of the printing and typesetting industry. ... To take a trivial example, which of us ever undertakes laborious physical exercise, ...</span>
+    </div></div> 
+
+<!-- Modal -->
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filtermodal">
+  Launch demo modal
+</button>
+
+<div class="modal fade" id="filtermodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Incidents Report Filter</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Vendor: Javascripts -->
+    
+  <div class="vd-play_mdl" style="display: none;"><span class="fr-cls"><i class="fa fa-close"></i></span><video width="420" height="240" controls autoplay loop muted>
+  <source src="assets/img/a.mp4" type="video/mp4">
+
+Your browser does not support the video tag.
+</video></div>  
+     
+<script src="assets/js-3/jquery-2.1.3.js"></script> 
+<script src="assets/js-3/bootstrap.min.js"></script> 
+<!-- Our Website Javascripts --> 
+<script src="assets/js-3/app.js"></script> 
+<script src="assets/js-3/stickit.js"></script> 
+<script src="assets/js-3/common.js"></script> 
+<script src="assets/js-3/home4.js"></script>
+
+<script src="assets/js-3/lightgallery-all.min.js"></script>
+<script src="assets/js-3/leaflt/leaflet.js"></script>
+    <script src="assets/js-3/leaflt/leaflet-image.js"></script>
+<script src="assets/js-3/leaflt/leaflet-tilelayer-colorfilter.min.js"></script>
+
+<script>
+var centerlat=25.235464  ;
+                   var centerlng=54.220547;
+                   
+                   var latlng = L.latLng(centerlat, centerlng);          
+               var HERE_hybridDay = L.tileLayer('https://{s}.{base}.maps.cit.api.here.com/maptile/2.1/{type}/{mapID}/hybrid.day/{z}/{x}/{y}/{size}/{format}?app_id={app_id}&app_code={app_code}&lg={language}', {
+                                                            attribution: 'Map &copy; 1987-2014 <a href="http://developer.here.com">HERE</a>',
+                                                            subdomains: '1234',
+                                                            mapID: 'newest',
+                                                            app_id: 'cavup13qpx7evPsRu5C9',
+                                                            app_code: 'Ekqk9G2XBoWFKic47TZJJw',
+                                                            base: 'aerial',
+                                                            maxZoom: 18,
+                                                            type: 'maptile',
+                                                            language: 'eng',
+                                                            format: 'png8',
+                                                            size: '256'
+                                             });
+                                             
+                                             var map = L.map('map', {
+                                             center: latlng, 
+                                             zoom: 14, 
+                                             minZoom:10,
+                                             maxZoom:15,
+                                             layers: [HERE_hybridDay],
+                                             attributionControl: false,
+                                             zoomControl: false,
+                                             maxBoundsViscosity: 1.0
+                              });
+
+
+  </script>
+    <script>
+        $(document).ready(function() {
+  $('.lightgallery').lightGallery();
+   $('.lightgallery2').lightGallery();
+   $('#simple-carousel').slick({
+       infinite: true,
+       slidesToShow: 1,
+       dots: false,
+       autoplay: true,
+       autoplaySpeed: 6000,
+       arrows: false,
+       slidesToScroll: 1
+     });
+});
+         
+    </script>   
+</body>
+</html>

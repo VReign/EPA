@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+
+<!-- Meta-Information -->
+<title>eSpecia - Sharjah EPA</title>
+<meta charset="utf-8">
+
+<meta name="author" content="eSpecia">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Vendor: Bootstrap Stylesheets http://getbootstrap.com -->
+<link rel="stylesheet" href="assets\css-4\bootstrap.min.css">
+
+<!-- Our Website CSS Styles -->
+<link rel="stylesheet" href="assets/css-4/icons.css">
+<link rel="stylesheet" href="assets/css-4/main.css">
+<link rel="stylesheet" href="assets/css-4/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">  
+
+<style>
+    
+</style>
+</head>
+<body>
+<div class="se-pre-con"></div>
+<!-- Our Website Content Goes Here -->
+<header class="simple-normal unfix">
+    <div class="top-bar">
+        <div class="logo"> <a href="index.html" title=""><img height="40"src="http://www.epaashj.ae/wp-content/uploads/2015/03/Logo-new-en1.svg" alt=""></a> </div>
+		<div class="menu-options"><span class="menu-action"><i></i></span></div>
+        <div class="search-dashboard">
+            <div class="responsive-search"> <i class="fa fa-search"></i> </div>
+            <form>
+                <input type="text" placeholder="Search here" />
+                <button type="submit"><i class="fa fa-search"></i></button>
+            </form>
+            <div class="" style="position: absolute;width: 275px;top: 59px;background: #0e122b;z-index: 2;">
+                        <ul>
+                            <li> <a href="#" title="">text one</a> </li>
+                            <li> <a href="#" title="">text two</a> </li>
+                            <li> <a href="#" title="">text three</a> </li>
+                        </ul>
+                    </div>
+        </div>
+        <!-- Search Dashboard -->
+        <div class="top-bar-quick-sec">
+            <ul class="quick-notify-section custom-dropdowns">
+                <li class="language dropdown"> <span><i class="fa fa-globe"></i></span>
+                </li>
+                <li class="message-list dropdown"> <span><i class="fa fa-bar-chart-o"></i></span>
+                </li>
+                <li class="notification-list dropdown"> <span><i class="fa fa-code-fork"></i></span>
+                </li>
+                <li class="activity-list dropdown"> <span><i class="fa fa-history"></i></span>
+                </li>
+            </ul>
+            <span id="toolFullScreen" class="full-screen-btn"><i class="fa fa-arrows-alt"></i></span> <span class="open-panel"><i class="fa fa-cog fa-spin"></i></span>
+            <div class="name-area"> <a href="#" title=""><strong>admin</strong> <img src="assets/img/user.png" alt="" /></a>
+                <ul>
+                   
+                    <li><a href="#" title=""><i class="ti-power-off"></i> logout</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="search-dashboard">
+            <div class="responsive-search"> <i class="fa fa-search"></i> </div>
+            <form>
+                <select class="form-control custom-select required" id="marital" name="marital">
+                                                        <option value="0">--Select year</option>
+                                                        <option value="1">one</option>
+                                                        <option value="2">two</option>
+                                                     
+                                                    </select>
+            </form>
+        </div>
+    </div>
+    <!-- Top Bar -->
+    <!-- horizontal menu -->
+	
+	
+</header>
+
+<!-- Slide Panel -->
+<div class="main-content menu-slide bg-white" style="margin-top: 68px;">
+    
+    <!-- end live-chat -->
+    <div class="panel-content">
+        <div class="main-title-sec">
+            <div class="row">
+                <div class="col-md-3 column">
+                    <div class="heading-profile">
+                        <h2>User Management</h2>
+                        <span>Edit or Update user</span> </div>
+                </div>
+                
+            </div>
+        </div>
+        <!-- Heading Sec -->
+        <ul class="breadcrumbs">
+            <li><a href="#" title="">Home</a></li>
+            <li><a href="#" title="">User Management</a></li>
+        </ul>
+        <div class="main-content-area">
+            
+            <div class="col-xl-12 col-md-12">
+                                        <div class="">
+
+<div class="card card-chart  ">
+    <div class="card-header">
+          
+         <div class="d-flex no-block">
+                                    <div>
+                                        <h4 > <a href="#"> <span>ADD USER 
+				</span>
+				</a></h4>
+                                        <p class="card-subtitle">Add or Update Users 
+                     
+                                   
+                                </p></div>
+          
+        </div></div>
+      <div class="card-body ">
+           <div class="row">
+            <div class="col-md-4">
+                <div class="col-md-12">
+                                                <div class="form-group">
+                                                <span class="pull-right text-danger" id="errorUsr" style="display: none;"></span>
+                                                    <label for="firstName1">Name</label>
+                                                    <input type="hidden" id="userId">
+                                                    <input type="text" class="form-control required" id="name" name="name" aria-required="true" aria-invalid="false"><label id="name-error" class="text-danger" for="name" style="display: none;"></label> </div>
+                                            </div>
+             <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for="firstName1">UserName</label>
+                                                    <input type="text" class="form-control required" id="username" name="username" aria-required="true" aria-invalid="false"><label id="username-error" class="text-danger" for="username" style="display: none;"></label> </div>
+                                            </div>
+                <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>User Role</label>
+                                                    <select class="form-control custom-select required" id="usertype" name="" usertype""="">
+                                                        <option value="0">--Select Role</option>
+                                                        <option value="ROLE_ADMIN">ROLE_ADMIN</option>
+                                                        <option value="ROLE_SURVEYOR">ROLE_SURVEYOR</option>
+                                                     	<option value="ROLE_USER">ROLE_USER</option>
+                                                     	<option value="ROLE_SUPERVISOR">ROLE_SUPERVISOR</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for="password">Password </label>
+                                                    <input type="password" class="form-control required" id="password" name="password" aria-required="true" aria-invalid="false"><label id="password-error" class="text-danger" for="password" style="display: none;"></label> </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for="cpassword">Confirm Password</label>
+                                                    <input type="password" class="form-control required" id="cpassword" name="cpassword" aria-required="true" aria-invalid="false"><label id="cpassword-error" class="text-danger" for="cpassword" style="display: none;"></label> </div>
+                                            </div>
+
+
+
+
+            <div class="col-md-12">
+            <button class="btn btn-primary sp-btn-log" id="adduser">ADD</button>
+          <button class="btn btn-primary sp-btn-log" id="update" style="display: none;">Update</button> 
+          <button class="btn btn-secondary sp-btn-log" id="clruser">CLEAR</button></div>
+         
+            
+            </div>
+
+                               
+              <div class="col-md-8">
+
+                 <div class="table-responsive m-t-20 no-wrap">
+                                    <table class="table vm no-th-brd pro-of-month" id="user_table">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="1">Name</th>
+                                                <th>User</th>
+                                                <th>Role</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                                                    
+                                            
+                                        <tr><td colspan="1"><a href=""><span class="mar-lef-10">IFMP1</span></a></td><td>ifmpuserl</td><td>ROLE_SURVEYOR</td><td class="td-actions text-left"><button id="2" type="button" class="edit btn btn-success btn-simple btn-xs"><i class="fa fa-edit"></i></button><button id="2" type="button" class="delete btn btn-danger btn-simple btn-xs"><i class="fa fa-trash-o"></i></button></td></tr></tbody>
+                                    </table>
+
+
+                                            
+                                           
+              </div>
+         
+        </div> 
+        </div>
+    
+</div>
+
+  </div>
+
+    </div> 
+     
+
+    </div>
+        
+        
+        
+        
+  </div>
+
+            
+            
+        </div>
+    </div>
+    <!-- Panel Content --> 
+</div>
+
+<!-- Vendor: Javascripts --> 
+<script src="assets/js-3/jquery-2.1.3.js"></script> 
+<script src="assets/js-3/bootstrap.min.js"></script> 
+<!-- Our Website Javascripts --> 
+<script src="assets/js-3/app.js"></script> 
+<script src="assets/js-3/stickit.js"></script> 
+<script src="assets/js-3/common.js"></script> 
+<script src="assets/js-3/home4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+<script>
+    $('.datepicker').datepicker({
+    format: 'mm/dd/yyyy',
+    startDate: '-3d'
+});
+</script>
+
+       
+</body>
+</html>
